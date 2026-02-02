@@ -1,0 +1,24 @@
+###############################################################
+# This file is compatible with both Docker Compose and Podman Compose.
+#
+# To use with Podman Compose:
+#   podman-compose up
+#
+# To use with Docker Compose:
+#   docker-compose up
+#
+# For more info: https://github.com/containers/podman-compose
+###############################################################
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: app
+      POSTGRES_PASSWORD: app
+      POSTGRES_DB: flight_booking
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

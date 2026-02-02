@@ -1,0 +1,20 @@
+{
+  "name": "flight-booking-starter",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "build": "npm run build -ws",
+    "lint": "npm run lint -ws",
+    "format": "prettier -w .",
+    "start:api": "npm --workspace apps/api run start:dev",
+    "start:worker": "npm --workspace apps/worker run start:dev",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev --name init",
+    "prisma:studio": "prisma studio"
+  },
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "prisma": "^5.19.1",
+    "typescript": "^5.5.4"
+  }
+}
